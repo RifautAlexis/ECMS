@@ -9,6 +9,9 @@ public static class CoreWorkerRegistration
     {
         ArgumentNullException.ThrowIfNull(services);
 
+        services.AddSingleton<MonitoringState>();
+        services.AddSingleton<IMonitoringService>(provider =>
+            provider.GetRequiredService<MonitoringState>());
         services.AddSingleton<ManagedWorker, CoreWorker>();
         return services;
     }

@@ -205,6 +205,8 @@ There is currently no separate persistence or infrastructure project. Direct SQL
 
 `ECMS.Communication` uses these services to expose ECMS functionality through HTTP.
 
+Core exposes a transport-neutral `IMonitoringService` for reading the latest known status of devices. As collection results arrive, Core updates the in-memory state, including the latest attempt, last successful measurement, and current collection error. Communication translates this read model into HTTP responses; other protocols can use the same service.
+
 For example, Core may provide services such as:
 
 ```csharp

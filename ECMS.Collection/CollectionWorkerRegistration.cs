@@ -20,7 +20,6 @@ public static class CollectionWorkerRegistration
 
         services.AddSingleton<DeviceConfigurationUpdateChannel>();
 
-
         // 
         services.AddSingleton<IDeviceConfigurationUpdatePublisher>(provider =>
             provider.GetRequiredService<DeviceConfigurationUpdateChannel>());

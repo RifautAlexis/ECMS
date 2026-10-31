@@ -48,7 +48,14 @@ The following example illustrates the structure of the configuration file :
     ]
   },
   "core": {},
-  "communication": {}
+  "communication": {
+    "enabledProtocols": [
+      "Http"
+    ],
+    "http": {
+      "listenUrl": "http://0.0.0.0:5080"
+    }
+  }
 }
 
 ```
@@ -105,6 +112,9 @@ The `core` section configures the component responsible for processing standardi
 
 The `communication` section configures the component responsible for handling requests from the user interface (UI) and external systems.
 
-| Property | Value Type | Description               |
-| -------- | ---------- | ------------------------- |
-| TBD      | TBD        | Properties to be defined. |
+| Property | Value Type | Description |
+| -------- | ---------- | ----------- |
+| enabledProtocols | Array of strings | Names of supported protocol adapters to instantiate. The initial supported value is `Http`. |
+| http.listenUrl | Absolute HTTP URL | Address and port for the HTTP API listener. It must not include credentials, a path, query, or fragment. |
+
+The initial API is unauthenticated. Binding to `0.0.0.0` makes it reachable on all network interfaces; use a trusted network and change the address when broader exposure is not intended.

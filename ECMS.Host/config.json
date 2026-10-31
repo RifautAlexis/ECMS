@@ -54,5 +54,16 @@
     ]
   },
   "core": {},
-  "communication": {}
+  "communication": {
+    "enabledProtocols": [
+      "Http",
+      "Snmp"
+    ],
+    "http": {
+      "listenUrl": "http://0.0.0.0:5080"
+    },
+    "snmp": {
+      "listenUrl": "udp://0.0.0.0:5060"
+    }
+  }
 }

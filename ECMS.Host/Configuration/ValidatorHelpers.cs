@@ -72,9 +72,9 @@ public static class ValidatorHelpers
             return false;
         }
 
-        if (property.ValueKind == JsonValueKind.Null)
+        if (property.ValueKind == JsonValueKind.String)
         {
-            errors.Add($"{prefix}.{propertyName} cannot be null.");
+            errors.Add($"{prefix}.{propertyName} must be a string.");
             return false;
         }
 

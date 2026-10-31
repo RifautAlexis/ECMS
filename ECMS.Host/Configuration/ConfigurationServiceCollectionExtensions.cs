@@ -136,6 +136,25 @@ public static class ConfigurationServiceCollectionExtensions
     private static CommunicationConfiguration BuildCommunicationConfiguration(
         ConfigurationSettings configurationSettings)
     {
-        return new CommunicationConfiguration();
+        var enabledProtocols = configurationSettings.Communication.EnabledProtocols;
+
+        var http = configurationSettings.Communication.Http;
+        var httpIsEnabled = http != null;
+        var httpConfiguration = httpIsEnabled
+            ? new HttpCommunicationConfiguration(
+                http!.ListenUrl)
+            : null;
+
+        var snmp = configurationSettings.Communication.Snmp;
+        var snmpIsEnabled = snmp != null;
+        var snmpConfiguration = snmpIsEnabled
+            ? new SnmpCommunicationConfiguration(
+                snmp!.ListenUrl)
+            : null;
+
+        return new CommunicationConfiguration(
+            enabledProtocols,
+            httpConfiguration,
+            snmpConfiguration);
     }
 }

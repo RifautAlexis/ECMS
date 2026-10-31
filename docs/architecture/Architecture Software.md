@@ -172,6 +172,8 @@ The initial implementation will expose an HTTP API. Other communication protocol
 
 `ECMS.Communication` is responsible for:
 
+- creating and running the web application
+- instantiating the enabled protocol adapters
 - exposing ECMS data through an API
 - receiving requests from external systems
 - translating protocol-specific requests into ECMS operations
@@ -204,7 +206,7 @@ External System
        ▼
 ECMS.Communication
        │
-       │ Request / operation
+       │ Core application service calls
        ▼
 ECMS.Core
        │
@@ -220,6 +222,10 @@ External System
 `ECMS.Communication` should not implement monitoring business rules.
 
 For example, an HTTP endpoint should not independently determine whether a measurement triggers an alarm. It should delegate this responsibility to `ECMS.Core`.
+
+The initial HTTP API is read-only and exposes current device statuses through `GET /api/devices` and `GET /api/devices/{deviceId}`. Core owns the transport-neutral monitoring read service, while Communication owns HTTP routes and response mapping. Future protocols such as SNMP should adapt their protocol requests to Core services rather than adding protocol-specific behavior to Core.
+
+Each external protocol is a dedicated adapter class registered with the Communication adapter platform. Host validates `communication.enabledProtocols` and protocol-specific settings, then passes the typed communication configuration to Communication. Host does not create the web application or map protocol endpoints.
 
 ---
 

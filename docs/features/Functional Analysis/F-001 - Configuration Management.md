@@ -11,9 +11,9 @@ The configuration provides the settings required by the application's components
 The configuration file contains the following root-level properties:
 - `collection`: device collection settings and monitored device definitions.
 - `core`: core component configuration, currently an empty object.
-- `communication`: communication component configuration, currently an empty object.
+- `communication`: communication component configuration, including enabled protocol adapters and their settings.
 
-All three root-level properties are mandatory. The `collection` property must be an object. The `core` and `communication` properties must also be objects and must be present even when they contain no properties.
+All three root-level properties are mandatory. The `collection` property must be an object. The `core` and `communication` properties must also be objects; `core` may be empty, while `communication.enabledProtocols` must contain supported protocol names and the HTTP settings must include a valid absolute listener URL when `Http` is enabled.
 
 ECMS must comply with the cross-platform requirements defined in the Project Constraints document, particularly PC-001 — Supported operating systems, PC-002 — Cross-platform file paths, and PC-003 — Operating-system file permissions.
 
@@ -44,14 +44,14 @@ ECMS must validate that the configuration file conforms to the expected configur
 
 The root-level properties `collection`, `core`, and `communication` must all be present.
 
-The `core` and `communication` objects may be empty.
+The `core` object may be empty. `communication.enabledProtocols` must be a non-empty list of supported protocol names without duplicates. When `Http` is enabled, `communication.http.listenUrl` must be an absolute HTTP URL without credentials, path, query, or fragment.
 
 **Acceptance criteria**
 
 - Given a configuration containing all mandatory root-level properties with the expected structure, when structural validation is performed, then the structure passes validation.
 - Given a configuration missing any mandatory root-level property, when structural validation is performed, then the configuration is rejected and an error is reported.
 - Given a configuration in which collection, core, or communication is not an object, when structural validation is performed, then the configuration is rejected and an error is reported.
-- Given empty objects for both core and communication, when structural validation is performed, then these properties are accepted.
+- Given an empty core object and a communication object with supported enabled protocols and valid protocol settings, when structural validation is performed, then these properties are accepted.
 - Given a configuration file that cannot be parsed, when loading or validation is performed, then the configuration is rejected and an error is reported.
 
 </details>

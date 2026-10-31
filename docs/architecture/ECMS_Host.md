@@ -68,7 +68,12 @@ The expected top-level structure is:
     ]
   },
   "core": {},
-  "communication": {}
+  "communication": {
+    "enabledProtocols": ["Http"],
+    "http": {
+      "listenUrl": "http://0.0.0.0:5080"
+    }
+  }
 }
 ```
 
@@ -82,7 +87,7 @@ Each section contains the configuration required by the corresponding project:
 
 `ECMS.Host` is responsible for reading these sections and creating the corresponding configuration objects defined in `ECMS.Contracts`.
 
-The current Host implementation requires `collection`, `communication`, `core` sections and reads it from `config.json`.
+The current Host implementation requires `collection`, `communication`, and `core` sections and reads them from `config.json`.
 
 ---
 
@@ -111,9 +116,9 @@ ECMS.Host
 
 `ECMS.Collection` and `ECMS.Core` communicate through the collection channel configured by the Host.
 
-The Host registers workers as `ManagedWorker` services and owns their lifecycle. Each worker declares a `WorkerStage` (`Core`, `Communication`, `Collection`) that defines its startup order, so consumers start before the producers that feed them; registration order does not matter and each stage may be used by only one worker; startup waits for each worker's `Ready` task before starting the next one. Workers are stopped in reverse order. The host also monitors worker execution and requests application shutdown if a worker exits unexpectedly.
+The Host registers Core and Collection workers as `ManagedWorker` services and owns their lifecycle. Each worker declares a `WorkerStage` (`Core` or `Collection`) that defines its startup order, so consumers start before the producers that feed them; registration order does not matter and each stage may be used by only one worker; startup waits for each worker's `Ready` task before starting the next one. Workers are stopped in reverse order. The host also monitors worker execution and requests application shutdown if a worker exits unexpectedly.
 
-The current composition registers only the collection worker placeholder. Core and communication workers, and the collection behavior itself, remain to be implemented.
+The Host validates and loads configuration, then passes the typed communication configuration to `ECMS.Communication`. It does not create a web application or register protocol adapters.
 
 ---
 
@@ -121,7 +126,7 @@ The current composition registers only the collection worker placeholder. Core a
 
 `ECMS.Host` starts the different application components and manages their lifetime.
 
-The application is hosted as a .NET Worker Service.
+`ECMS.Communication` creates the ASP.NET Core `WebApplication` and runs it with the managed ECMS workers.
 
 The Host starts workers sequentially and does not report startup complete until every registered worker is ready. If startup fails, already-started workers are stopped in reverse order. During normal shutdown, the same reverse order is used so dependents stop before the workers they depend on.
 
@@ -141,7 +146,7 @@ ECMS.Communication
 
 ## 6. Project Dependencies
 
-`ECMS.Host` is the composition root and may reference the other ECMS projects in order to configure and start them.
+`ECMS.Host` is the composition root and may reference the other ECMS projects in order to configure and start them. Its interaction with Communication is limited to passing the validated communication configuration to the Communication application entry point.
 
 The other projects should not depend on `ECMS.Host`.
 

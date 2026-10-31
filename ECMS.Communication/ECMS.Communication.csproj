@@ -8,6 +8,11 @@
 
     <ItemGroup>
         <ProjectReference Include="..\ECMS.Contracts\ECMS.Contracts.csproj"/>
+        <ProjectReference Include="..\ECMS.Core\ECMS.Core.csproj"/>
+    </ItemGroup>
+
+    <ItemGroup>
+        <FrameworkReference Include="Microsoft.AspNetCore.App"/>
     </ItemGroup>
 
 </Project>
